@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Contact ExploreWorld">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .slider {
+      width: 300px;
+      margin-bottom: 80px;
+    }
+
+    .slide {
+      display: none;
+      width: 200%;
+    }
+
+    .active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+    <h1>Contact Us</h1>
+    <nav>
+        <ul>
+            <li><a href="Home.html">Home</a></li>
+            <li><a href="Roman Kingdom.html">Roman Republic</a></li>
+            <li><a href="Roman Republic.html">Roman Republic</a></li>
+             <li><a href="Roman Empire.html">Roman Empire</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+<!-- ✅ IMAGE SLIDER -->
+<div class="slider">
+  <img class="slide active" src="Pantheon.jpg">
+  <img class="slide" src="Roman Aquaducts.jpg">
+  <img class="slide" src="Roman Architecture.jpg">
+</div>
+
+<button onclick="changeSlide(-1)">Previous</button>
+<button onclick="changeSlide(1)">Next</button>
+
+<br><br>
+
+<!-- ✅ FORM -->
+<form onsubmit="return validateForm()">
+  <input type="text" id="name" placeholder="Name"><br>
+  <input type="email" id="email" placeholder="Email"><br>
+  <textarea id="message" placeholder="Message"></textarea><br>
+  <button type="submit">Submit</button>
+</form>
+
+<!-- ✅ SCRIPT (moved to bottom so it works properly) -->
+<script>
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(index) {
+  slides.forEach(slide => slide.classList.remove("active"));
+  slides[index].classList.add("active");
+}
+
+function changeSlide(direction) {
+  currentSlide += direction;
+
+  if (currentSlide >= slides.length) {
+    currentSlide = 0;
+  }
+
+  if (currentSlide < 0) {
+    currentSlide = slides.length - 1;
+  }
+
+  showSlide(currentSlide);
+}
+
+// Optional: auto slide every 3 seconds
+setInterval(() => {
+  changeSlide(1);
+}, 3000);
+</script>
+
+</body>
+</html>

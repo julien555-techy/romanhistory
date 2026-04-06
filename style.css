@@ -1,0 +1,79 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page styling */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #facd8a;
+    color: #020000;
+}
+
+/* Navigation bar */
+nav {
+    background-color: #fb3232;
+    padding: 15px 0;
+    text-align: center;
+}
+
+nav a {
+    color: rgb(0, 3, 4);
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+nav a:hover {
+    color: #00bcd4;
+}
+
+/* Active page link */
+nav a.active {
+    color: #00bcd4;
+    border-bottom: 2px solid #00bcd4;
+    padding-bottom: 5px;
+}
+
+/* Main container */
+.container {
+    width: 85%;
+    max-width: 1000px;
+    margin: 40px auto;
+    background: rgb(255, 255, 255);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* Headings */
+h1 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #000000;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}

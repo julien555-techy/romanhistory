@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Roman History aims to educate anyone and everyone interested in furthering their historical knowledge.">
+    <meta name="keywords" content="Rome, Roman, Caesar, Julius Caesar, Augustus, Celopatra, Mark Antony.">
+    <meta name="author" content="Roman History">
+    <meta name="robots" content="index, follow">
+    <title>Roman History | Further your Education</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Roman History</h1>
+    <nav>
+        <ul>
+            <li><a href="Home.html">Home</a></li>
+            <li><a href="Roman Kingdom.html">Roman Kingdom</a></li>
+            <li><a href="Roman Republic.html">Roman Republic</a></li>
+             <li><a href="Roman Empire.html">Roman Empire</a></li>
+              <li><a href="Contact Us.html">Contact Us</a></li>
+        </ul>
+    </nav>
+</header>
+
+<script>
+function playAudio() {
+  var audio = document.getElementById("myAudio");
+  audio.play();
+}
+</script>
+<audio id="myAudio">
+  <source src="thefealdoproject-the-roman-army-11864.mp3" type="audio/mpeg">
+</audio>
+<button onclick="playAudio()">Play Audio</button>
+
+<section id="home" class="hero">
+    <h2>Further your learning.</h2>
+      <p>Learn about three key figures in Roman History, Numa Pompilus from the Roman Kingdom and Marcus Junnius Brutus from the Roman Republic.</p>
+    <p>Our Mission Statement</p>
+    <p>Roman History's ambition is to facilitate the educational aspirations of people across the globe. This has been a lifelong passion of our founder Julien Peris.</p>
+    <img src="Coliseum.webp.webp" style="width:60%; display: block; margin: auto;">
+    <p>Join our programs begin or continue your educational journey!</p>
+</section>
+ <h1 id="title">Loading...</h1>
+<p id="description"></p>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  fetch("https://en.wikipedia.org/api/rest_v1/page/summary/Colosseum")
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("title").innerText = data.title;
+      document.getElementById("description").innerText = data.extract;
+
+      if (data.thumbnail) {
+        document.getElementById("image").src = data.thumbnail.source;
+      }
+    });
+});
+</script>
+
+
+<footer>
+    <p>Contact us: <a href="mailto:info@romanhistory.com">info@romanhistory.com</a></p>
+</footer>
+
+</body>
+</html>
